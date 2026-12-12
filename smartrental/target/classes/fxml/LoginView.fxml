@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smartrental.controller.LoginController"
+            style="-fx-background-color: #F4F6F9;">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <Label text="SmartRental" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Label text="Sistem Penyewaan Kendaraan &amp; Perlengkapan Outdoor"
+                   style="-fx-font-size: 14px; -fx-text-fill: #64748B;"/>
+
+            <TabPane tabClosingPolicy="UNAVAILABLE" maxWidth="430"
+                     style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8;">
+
+                <Tab text="Masuk (Login)">
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets top="20" right="24" bottom="20" left="24"/>
+                        </padding>
+
+                        <Label text="Username" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtLoginUsername" promptText="Contoh: admin atau andi"/>
+
+                        <Label text="Password" style="-fx-font-weight: bold;"/>
+                        <PasswordField fx:id="txtLoginPassword" promptText="Masukkan password"/>
+
+                        <Label fx:id="lblLoginError" textFill="#DC2626" wrapText="true"/>
+
+                        <Button text="Masuk ke Aplikasi" onAction="#handleLogin" maxWidth="Infinity"
+                                style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+
+                        <Label text="Akun Demo: admin / admin123  |  andi / 12345"
+                               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Daftar Pelanggan Baru">
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="20" right="24" bottom="20" left="24"/>
+                        </padding>
+
+                        <Label text="Nama Lengkap" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtRegNama" promptText="Masukkan nama lengkap"/>
+
+                        <Label text="Username" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtRegUsername" promptText="Buat username unik"/>
+
+                        <Label text="Password" style="-fx-font-weight: bold;"/>
+                        <PasswordField fx:id="txtRegPassword" promptText="Buat password"/>
+
+                        <Label text="Nomor Telepon" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtRegTelepon" promptText="08xxxxxxxxxx"/>
+
+                        <Label text="Nomor Identitas (KTP / KTM)" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtRegIdentitas" promptText="Masukkan NIK atau NPM"/>
+
+                        <Button text="Daftar &amp; Masuk" onAction="#handleRegister" maxWidth="Infinity"
+                                style="-fx-background-color: #059669; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

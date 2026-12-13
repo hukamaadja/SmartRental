@@ -1,35 +1,19 @@
 package com.mycompany.smartrental.model;
 
-public class Pelanggan extends User {
-    private String noTelepon;
-    private String noIdentitas;
+public class Admin extends User {
+    private String kodeAdmin;
 
-    public Pelanggan(String idUser, String username, String password, String namaLengkap, String noTelepon,
-            String noIdentitas) {
+    public Admin(String idUser, String username, String password, String namaLengkap, String kodeAdmin) {
         super(idUser, username, password, namaLengkap);
-        this.noTelepon = noTelepon;
-        this.noIdentitas = noIdentitas;
+        this.kodeAdmin = kodeAdmin;
     }
 
-    public String getNoTelepon() {
-        return noTelepon;
-    }
-
-    public void setNoTelepon(String noTelepon) {
-        this.noTelepon = noTelepon;
-    }
-
-    public String getNoIdentitas() {
-        return noIdentitas;
+    public String getKodeAdmin() {
+        return kodeAdmin;
     }
 
     @Override
     public String getRole() {
-        return "PELANGGAN";
-    }
-
-    @Override
-    public String toString() {
-        return getNamaLengkap() + " (" + noTelepon + ")";
+        return "ADMIN";
     }
 }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smartrental.controller.PengembalianController"
+            style="-fx-background-color: #F8FAFC;">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #1E293B; -fx-padding: 14 20 14 20;">
+            <Label text="SmartRental — Pengembalian &amp; Kalkulasi Denda" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Kembali ke Katalog" onAction="#goToKatalog" style="-fx-background-color: #475569; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Daftar Penyewaan Aktif" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tblAktif" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colIdTrx" text="ID Transaksi" prefWidth="110"/>
+                    <TableColumn fx:id="colPenyewa" text="Penyewa" prefWidth="180"/>
+                    <TableColumn fx:id="colUnit" text="Unit Disewa" prefWidth="200"/>
+                    <TableColumn fx:id="colJatuhTempo" text="Jatuh Tempo" prefWidth="130"/>
+                    <TableColumn fx:id="colBiayaAwal" text="Biaya Sewa" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="14" style="-fx-background-color: white; -fx-padding: 12; -fx-border-color: #CBD5E1;">
+                <Label text="Tanggal Kembali Aktual:" style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="dpTanggalKembali"/>
+                <Button text="Cek Denda" onAction="#handleCekDenda" style="-fx-background-color: #0D9488; -fx-text-fill: white;"/>
+                <Label fx:id="lblInfoDenda" text="Denda: Rp 0 | Total Akhir: Rp 0" style="-fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Selesaikan Pengembalian" onAction="#handleProsesKembali"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

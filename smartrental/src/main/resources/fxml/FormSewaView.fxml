@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smartrental.controller.FormSewaController"
+            style="-fx-background-color: #F8FAFC;">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #1E293B; -fx-padding: 14 20 14 20;">
+            <Label text="SmartRental — Form Penyewaan Unit" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Kembali ke Katalog" onAction="#goToKatalog" style="-fx-background-color: #475569; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+     <center>
+        <VBox spacing="14" maxWidth="540" alignment="TOP_LEFT">
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+            <Label text="Pilih Penyewa (Pelanggan)" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cbPelanggan" maxWidth="Infinity" promptText="Pilih akun pelanggan"/>
+            <Label text="Pilih Unit Tersedia" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cbItemTersedia" maxWidth="Infinity" promptText="Pilih unit yang tersedia"/>
+            <Label fx:id="lblInfoItem" text="Spesifikasi: -" style="-fx-text-fill: #475569;"/>
+            <Label text="Tanggal Mulai Sewa" style="-fx-font-weight: bold;"/>
+            <DatePicker fx:id="dpTanggalSewa" maxWidth="Infinity"/>
+            <Label text="Durasi Sewa (Hari)" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtDurasi" promptText="Contoh: 3"/>
+            <HBox spacing="12">
+                <Button text="Hitung Estimasi Biaya" onAction="#handleHitungEstimasi"
+                        style="-fx-background-color: #0D9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;"/>
+                <Button text="Konfirmasi Penyewaan" onAction="#handleSimpanSewa"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;"/>
+            </HBox>
+            <Label fx:id="lblTotalEstimasi" text="Estimasi Total Biaya: Rp 0"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E3A8A;"/>
+        </VBox>
+    </center>
+</BorderPane>

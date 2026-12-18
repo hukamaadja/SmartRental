@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.smartrental.controller.KelolaItemController" style="-fx-background-color: #F8FAFC;">
+            fx:controller="com.mycompany.smartrental.controller.KelolaItemController" style="-fx-background-color: #F8FAFC;">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #1E293B; -fx-padding: 14 20 14 20;">
             <Label text="SmartRental — Manajemen Data Unit (Admin)" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
